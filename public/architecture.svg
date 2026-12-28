@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 760 440" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>General Agent Framework V0.14 Architecture</title>
+  <style>
+    .grp { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 5 4; }
+    .box { fill: #ffffff; stroke: #334155; stroke-width: 1.1; }
+    .core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 1.3; }
+    .store { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.2; }
+    .gtitle { font: 600 12px -apple-system, BlinkMacSystemFont, sans-serif; fill: #475569; }
+    .h1 { font: 600 13px -apple-system, BlinkMacSystemFont, sans-serif; fill: #0f172a; }
+    .sub { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+    .ch1 { font: 600 13px -apple-system, BlinkMacSystemFont, sans-serif; fill: #1e3a8a; }
+    .sh1 { font: 600 13px -apple-system, BlinkMacSystemFont, sans-serif; fill: #14532d; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Layer 1: Interfaces -->
+  <rect class="grp" x="20" y="16" width="720" height="82" rx="8" />
+  <text class="gtitle" x="34" y="34">1. Application &amp; Client Surfaces (Domain-Neutral)</text>
+  <rect class="box" x="36" y="44" width="212" height="42" rx="6" />
+  <text class="h1" x="142" y="62" text-anchor="middle">Web API v1 + SSE</text>
+  <text class="sub" x="142" y="78" text-anchor="middle">web.py / web_api_v1.py</text>
+
+  <rect class="box" x="274" y="44" width="212" height="42" rx="6" />
+  <text class="h1" x="380" y="62" text-anchor="middle">Tauri + Python Sidecar</text>
+  <text class="sub" x="380" y="78" text-anchor="middle">shell/ desktop wrapper</text>
+
+  <rect class="box" x="512" y="44" width="212" height="42" rx="6" />
+  <text class="h1" x="618" y="62" text-anchor="middle">Model &amp; MCP Adapters</text>
+  <text class="sub" x="618" y="78" text-anchor="middle">OpenAI-compat / OpenWorker</text>
+
+  <line x1="380" y1="98" x2="380" y2="122" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)" />
+
+  <!-- Layer 2: Governance Kernel -->
+  <rect class="grp" x="20" y="124" width="720" height="100" rx="8" />
+  <text class="gtitle" x="34" y="142">2. Governance Kernel (Pure Python 3.10+ Stdlib — Zero Mandatory Deps)</text>
+
+  <rect class="core" x="36" y="154" width="162" height="56" rx="6" />
+  <text class="ch1" x="117" y="176" text-anchor="middle">7-State Task FSM</text>
+  <text class="sub" x="117" y="194" text-anchor="middle">respawn &amp; lineage</text>
+
+  <rect class="core" x="212" y="154" width="162" height="56" rx="6" />
+  <text class="ch1" x="293" y="176" text-anchor="middle">ApprovalGate</text>
+  <text class="sub" x="293" y="194" text-anchor="middle">HARD_GATED exec/ext</text>
+
+  <rect class="core" x="388" y="154" width="162" height="56" rx="6" />
+  <text class="ch1" x="469" y="176" text-anchor="middle">RBAC &amp; Isolation</text>
+  <text class="sub" x="469" y="194" text-anchor="middle">owner + op_hash bind</text>
+
+  <rect class="core" x="564" y="154" width="160" height="56" rx="6" />
+  <text class="ch1" x="644" y="176" text-anchor="middle">Durable Runtime</text>
+  <text class="sub" x="644" y="194" text-anchor="middle">FIFO queue &amp; recovery</text>
+
+  <line x1="210" y1="224" x2="210" y2="248" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)" />
+  <line x1="550" y1="224" x2="550" y2="248" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)" />
+
+  <!-- Layer 3: Tool Boundary + Domain Packs -->
+  <rect class="grp" x="20" y="250" width="350" height="82" rx="8" />
+  <text class="gtitle" x="34" y="268">3A. MCP &amp; Network Egress Boundary</text>
+  <rect class="box" x="36" y="278" width="154" height="42" rx="6" />
+  <text class="h1" x="113" y="296" text-anchor="middle">Stdlib MCP I/O</text>
+  <text class="sub" x="113" y="311" text-anchor="middle">Layer-1 redact</text>
+  <rect class="box" x="202" y="278" width="154" height="42" rx="6" />
+  <text class="h1" x="279" y="296" text-anchor="middle">OutboundPolicy</text>
+  <text class="sub" x="279" y="311" text-anchor="middle">fail-closed allowlist</text>
+
+  <rect class="grp" x="390" y="250" width="350" height="82" rx="8" />
+  <text class="gtitle" x="404" y="268">3B. Pluggable Business Modules</text>
+  <rect class="box" x="406" y="278" width="154" height="42" rx="6" />
+  <text class="h1" x="483" y="296" text-anchor="middle">Domain Packs</text>
+  <text class="sub" x="483" y="311" text-anchor="middle">Skills + Workflows</text>
+  <rect class="box" x="572" y="278" width="154" height="42" rx="6" />
+  <text class="h1" x="649" y="296" text-anchor="middle">Knowledge/Memory</text>
+  <text class="sub" x="649" y="311" text-anchor="middle">Citations &amp; proposals</text>
+
+  <line x1="380" y1="332" x2="380" y2="354" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)" />
+
+  <!-- Layer 4: Durable Store & Evidence -->
+  <rect class="store" x="20" y="356" width="720" height="66" rx="8" />
+  <text class="sh1" x="380" y="382" text-anchor="middle">4. Durable SQLite Storage &amp; Dual-Layer Tamper-Evident Evidence Chain</text>
+  <text class="sub" x="380" y="404" text-anchor="middle">WAL Persistence · Append-Only Triggers (evidence_no_update / no_delete) · Canonical v2:sha256 prev_hash</text>
+</svg>

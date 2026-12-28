@@ -1,0 +1,64 @@
+---
+title: General Agent Framework
+description: Commercial Python governance runtime for MCP and client-facing AI agents. Pure standard library core, hard approval gates, fail-closed egress allowlists, and tamper-evident SQLite audit logs.
+template: splash
+hero:
+  tagline: A pure Python standard-library runtime for teams deploying AI agents into real client environments—with hard approval gates, secret redaction, outbound allowlists, and tamper-evident SQLite audit logs.
+  actions:
+    - text: View Pricing & Licensing
+      link: /gaf-site/pricing/
+      icon: right-arrow
+    - text: Read Technical Overview
+      link: /gaf-site/overview/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="fact-strip">
+  <div class="fact-cell">
+    <strong>44,272 LOC</strong>
+    <span>90 pure-stdlib core Python modules</span>
+  </div>
+  <div class="fact-cell">
+    <strong>182 Suites</strong>
+    <span>70,999 LOC automated tests</span>
+  </div>
+  <div class="fact-cell">
+    <strong>0 Core Deps</strong>
+    <span>Python 3.10+ standard library only</span>
+  </div>
+  <div class="fact-cell">
+    <strong>V0.14 Closed</strong>
+    <span>14-gate delivery acceptance</span>
+  </div>
+</div>
+
+## Built for the Questions Clients Ask Before Signing
+
+If you deliver AI agents to paying B2B clients, the hard part is rarely getting a prompt to work in a demo. Projects stall on four operational questions:
+
+<CardGrid>
+  <Card title="1. What stops a wrong tool call?" icon="approve-check">
+    `exec` and `external` tool classes are hard-gated into `WAITING_FOR_APPROVAL` regardless of `auto_approve` flags. Timeouts never auto-approve. Rejections require a recorded reason and cleanly respawn linked child tasks.
+  </Card>
+  <Card title="2. Where does client data go?" icon="setting">
+    Sensitive tokens returned by MCP tools are redacted at the transport boundary before the model or SQLite sees them. Outbound HTTP/HTTPS requests fail closed against a host/CIDR allowlist, including 30x redirects.
+  </Card>
+  <Card title="3. Can we prove logs were not edited?" icon="document">
+    SQLite `BEFORE UPDATE` and `BEFORE DELETE` triggers reject direct row edits. Even if an operator drops the trigger and alters one byte, `store.verify_chain()` catches it via canonical `v2:sha256` hash chaining.
+  </Card>
+  <Card title="4. What if the process restarts mid-task?" icon="laptop">
+    Tasks, approval state, FIFO conversation queues, and evidence chains persist in local SQLite. A restarted worker resumes exact pending approval state without duplicating side effects.
+  </Card>
+</CardGrid>
+
+## Commercial Source Distribution (Email Delivery)
+
+This codebase is distributed under a **private commercial source license**—not published in a public repository. After payment verification, the complete source archive (with SHA-256 checksum, 182 test suites, Tauri desktop wrapper skeleton, reference Domain Packs, and commercial license certificate) is delivered directly to your email.
+
+- **Single Project License:** `$499` one-time
+- **Agency Unlimited License:** `$899` one-time
+- **Enterprise / Guided Pilot:** `$1,499` one-time
+
+[Compare tiers and delivery details →](/gaf-site/pricing/)
