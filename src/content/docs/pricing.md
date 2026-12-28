@@ -59,11 +59,6 @@ The codebase is kept private. **Delivery happens only after confirmed payment:**
   </div>
 </div>
 
-<div class="walkthrough-box">
-  <strong>Evaluate before paying: 15-Minute Live Code &amp; Test Walkthrough</strong><br />
-  Buying private commercial source code requires confidence. Email <a href="mailto:pathetichomeless@gmail.com?subject=15-Min%20Live%20Walkthrough%20Request%20-%20General%20Agent%20Framework%20V0.14"><code>pathetichomeless@gmail.com</code></a> to book a live screen-share where we walk through the repository layout, run the 14-gate acceptance script, and test your edge cases before you pay.
-</div>
-
 ## How Payment & Email Delivery Work
 
 1. **Pay via Payoneer:** Click your tier button above to complete payment securely via Payoneer (credit/debit card or ACH bank transfer). *Need a custom company invoice or if a single-use checkout link has already been claimed? Email [`pathetichomeless@gmail.com`](mailto:pathetichomeless@gmail.com) and we will issue a fresh Payoneer invoice link promptly.*
@@ -73,6 +68,6 @@ The codebase is kept private. **Delivery happens only after confirmed payment:**
 
 ## Questions Before Purchasing?
 
-For a live technical walkthrough, custom invoicing, or procurement paperwork, email [`pathetichomeless@gmail.com`](mailto:pathetichomeless@gmail.com).
+For technical questions, custom invoicing, or procurement paperwork, email [`pathetichomeless@gmail.com`](mailto:pathetichomeless@gmail.com).
 
 See also: [Buyer FAQ & License Terms](/gaf-site/licensing-faq/).

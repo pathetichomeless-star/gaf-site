@@ -163,11 +163,3 @@
   width: 100%;
   height: auto;
 }
-
-.walkthrough-box {
-  border: 1px solid var(--sl-color-accent);
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
-  background: var(--sl-color-bg-nav);
-  margin: 1.5rem 0;
-}

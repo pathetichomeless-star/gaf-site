@@ -61,4 +61,4 @@ Runtime: Pure Python stdlib | Zero external deps | SQLite durable store
 | `bash scripts/verify.sh --config tests/fixtures/agent.json` | 14-gate delivery acceptance (clean boot, auth, owner isolation, tool pause, report store, update isolation, optional restic/Bandit checks) | `12/14 PASS, 2 honest SKIP` (when restic/bandit absent) |
 | `python3 -m pytest -q` | 182 automated contract, workflow, MCP, knowledge, memory & recovery test suites (~71k LOC) | Included in buyer archive |
 
-Want to evaluate before purchasing? [Contact us by email](/gaf-site/pricing/) to request a live walkthrough session.
+Have questions about your target environment or deployment setup? [View licensing & contact details](/gaf-site/pricing/).
