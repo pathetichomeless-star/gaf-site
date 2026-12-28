@@ -5,6 +5,10 @@ description: Repeatable local verification outputs included in the commercial V0
 
 Every commercial delivery archive includes self-contained verification scripts that run locally with Python 3.10+ and zero external API keys.
 
+<div class="demo-video-wrap">
+  <video controls playsinline preload="metadata" src="/gaf-site/demo.mp4"></video>
+</div>
+
 ## 1. End-to-End MCP Governance Transcript
 
 Running `python3 examples/mcp_governance_demo.py` launches a live stdio JSON-RPC 2.0 MCP server and verifies six production invariants:

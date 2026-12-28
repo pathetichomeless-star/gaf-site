@@ -149,3 +149,25 @@
   background: #ffffff;
   margin: 1.25rem 0;
 }
+
+.demo-video-wrap {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #07090d;
+}
+
+.demo-video-wrap video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.walkthrough-box {
+  border: 1px solid var(--sl-color-accent);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  background: var(--sl-color-bg-nav);
+  margin: 1.5rem 0;
+}
