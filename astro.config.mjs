@@ -10,6 +10,15 @@ export default defineConfig({
       description:
         'Commercial Python governance runtime for MCP and B2B AI agents. Pure standard library core, hard approval gates, fail-closed egress allowlists, and dual-layer tamper-evident SQLite audit logs.',
       customCss: ['./src/styles/custom.css'],
+      head: [
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'google-site-verification',
+            content: 'LuMj1qHHxEvPZ2K_NW19hcL4LfxDsxjHD4JX0W7be-Q',
+          },
+        },
+      ],
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       sidebar: [
         {
